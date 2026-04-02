@@ -1,0 +1,16 @@
+1. It took a lot for my program to get bogged down by hog processes. I started seeing lag around 100 hogs, which was
+    especially concentrated around the spawning and reaping of hogs. The interactive process itself seemed to stay pretty
+    stable, with spikes only occuring at the very start of the interactive printouts. I felt the most delay while waiting
+    for hogs to be killed and reaped, especially because that loop doesn't contain any print statements or outward
+    indication of what my program was up to.
+2. I changed the click delay constant to 100 ms. I started feeling some lag delay at 25 hogs, but only around the
+    spawning and reaping of hog processes. The lag was also pretty minor at this point. When I unpinned my program and
+    allowed it to run on multiple cores, I started noticing minor lag at 40 hogs. I also think that this level of
+    lag might not be enough to count as a "laggy" server because it was negligible, but it was still something that I
+    noticed as the user. The interactive process itself didn't lag until I got up to around 300 hogs, where I 
+    experienced spikes in the recorded jitter of the process.
+3. The Linux CFS appears to prioritize throughput and un-prioritize latency. My interactive process and the data that
+    it managed was given the most priority and always ran very smoothly, while the latency of the spawning/reaping
+    of my processes was allowed to experience increasing amounts of delay. My guess is that the CFS groups the CPU
+    hogs together and allows the interactive process to get its own CPU time, while the hogs must compete with 
+    each other for CPU time.

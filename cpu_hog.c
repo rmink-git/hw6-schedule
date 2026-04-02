@@ -6,5 +6,11 @@
  */
 
 int main() {
-    // TODO - write a CPU bound program. Nothing fancy.
+    int quitter = 1;
+    int operator = 10;
+
+    while (quitter == 1){
+        operator *= 10;
+        operator = (operator / 10);
+    }
 }
